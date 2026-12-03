@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { SiTata } from "react-icons/si";
 import { BsFillFuelPumpFill } from "react-icons/bs";
 import { FaChargingStation } from "react-icons/fa6";
-import { API_BASE_URL } from "./config";
+import { BASE_URL } from "./config";
 
 interface TataModel {
   model_id: number;
@@ -63,7 +63,7 @@ function App() {
     setPriceBuckets([]);
     setBucketsError(null);
 
-    fetch(`${API_BASE_URL}/tata-models`, {
+    fetch(`${BASE_URL}/tata-models`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ vehicle_type: vehicleType }),
@@ -116,7 +116,7 @@ function App() {
     setLoadingBuckets(true);
     setBucketsError(null);
 
-    fetch(`${API_BASE_URL}/tata-competitors`, {
+    fetch(`${BASE_URL}/tata-competitors`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: payload,
@@ -144,7 +144,7 @@ function App() {
         }
       });
 
-    fetch(`${API_BASE_URL}/tata-price-buckets`, {
+    fetch(`${BASE_URL}/tata-price-buckets`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: payload,
